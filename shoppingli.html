@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping List</title>
+ 
+</head>
+<body>
+  <h1>Shopping List</h1>
+  <input type="text" id="item-input" placeholder="Enter item">
+  <button id="add-btn">Add</button>
+  <ul id="shopping-list"></ul>
+
+  <script>
+    const input = document.getElementById("item-input");
+    const addBtn = document.getElementById("add-btn");
+    const list = document.getElementById("shopping-list");
+
+    // Add item
+    addBtn.addEventListener("click", () => {
+      const itemText = input.value.trim();
+      if (itemText === "") return;
+ 
+      const li = document.createElement("li");
+      const span = document.createElement("span");
+      span.textContent = itemText;
+
+      const editBtn = document.createElement("button");
+      editBtn.textContent = "Edit";
+
+      const removeBtn = document.createElement("button");
+      removeBtn.textContent = "Remove";
+
+      // Edit item
+      editBtn.addEventListener("click", () => {
+        if (editBtn.textContent === "Edit") {
+         
+          const editInput = document.createElement("input");
+          editInput.type = "text";
+          editInput.value = span.textContent;
+
+          li.insertBefore(editInput, span);
+          li.removeChild(span);
+          editBtn.textContent = "Save";
+
+        } else {
+          const newText = li.querySelector("input").value.trim();
+          span.textContent = newText || "";
+
+          li.insertBefore(span, li.querySelector("input"));
+          li.removeChild(li.querySelector("input"));
+          editBtn.textContent = "Edit";
+        }
+      });
+
+      // Remove item
+      removeBtn.addEventListener("click", () => {
+        list.removeChild(li);
+      });
+
+      li.appendChild(span);
+      li.appendChild(editBtn);
+      li.appendChild(removeBtn);
+      list.appendChild(li);
+
+    
+    });
+  </script>
+</body>
+</html>
