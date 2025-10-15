@@ -1,18 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shopping List</title>
- 
-</head>
-<body>
-  <h1>Shopping List</h1>
-  <input type="text" id="item-input" placeholder="Enter item">
-  <button id="add-btn">Add</button>
-  <ul id="shopping-list"></ul>
-
-  <script>
     const input = document.getElementById("item-input");
     const addBtn = document.getElementById("add-btn");
     const list = document.getElementById("shopping-list");
@@ -66,6 +51,3 @@
 
     
     });
-  </script>
-</body>
-</html>
